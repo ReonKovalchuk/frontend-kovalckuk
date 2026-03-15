@@ -1,3 +1,6 @@
+# Тестовое задание
+[ТЗ](https://docs.360.yandex.ru/docs/view?url=ya-disk-public%3A%2F%2FAapA2ka%2BiiSJVWmR3HJ%2FH209FEa9VvqyiMMzA8LaHZH4iaDPtKXET3%2FVYRlYs2jEiyh0ufqrE%2B6HoJ72QHZn3Q%3D%3D%3A%2F%D0%A2%D0%B5%D1%81%D1%82%D0%BE%D0%B2%D0%BE%D0%B5%20%D1%84%D1%80%D0%BE%D0%BD%D1%82%20.pdf&name=%D0%A2%D0%B5%D1%81%D1%82%D0%BE%D0%B2%D0%BE%D0%B5%20%D1%84%D1%80%D0%BE%D0%BD%D1%82%20.pdf&nosw=1)
+
 # Nuxt Starter Template
 
 [![Nuxt UI](https://img.shields.io/badge/Made%20with-Nuxt%20UI-00DC82?logo=nuxt&labelColor=020420)](https://ui.nuxt.com)
