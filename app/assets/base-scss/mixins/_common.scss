@@ -1,0 +1,295 @@
+@use 'sass:math';
+@use '../vars' as *;
+@use '../grid' as *;
+
+/**
+ * Helper mixins
+*/
+
+@mixin transition($p, $duration: $transition-duration, $function: $transition-timing-function) {
+  & {
+    transition-property: $p;
+    transition-duration: $duration;
+    transition-timing-function: $function;
+  }
+}
+
+@mixin border-inset($width, $color) {
+  box-shadow:
+    inset $width 0 0 $color,
+    inset 0 $width 0 $color,
+    inset (-$width) 0 0 $color,
+    inset 0 (-$width) 0 $color;
+}
+
+@mixin hover() {
+  @include hover-mouse-only {
+    &:hover {
+      @content;
+    }
+  }
+
+  // todo проблема в ios safari: ссылка перестает переходить, если есть :active и внутри ссылки лежит картинка,
+  //  которая должна показываться по ховеру/:active
+  //&:active {
+  //  @content;
+  //}
+
+  @include focus() {
+    @content;
+  }
+}
+
+@mixin focus() {
+  body:not(._use-mouse) & {
+    // sass не поддерживает @supports selector(:focus-visible), но есть обходной путь:
+    // https://stackoverflow.com/a/62666132
+    @supports #{'\selector(:focus-visible)'} {
+      &:focus-visible {
+        @content;
+
+        &:not(input):not(textarea),
+        &[type='checkbox'] + label,
+        &[type='radio'] + label {
+          outline-offset: 0.2rem;
+          outline: black auto;
+        }
+      }
+    }
+
+    // sass не поддерживает @supports not selector(:focus-visible), но есть обходной путь:
+    // https://stackoverflow.com/a/62666132
+    @supports not #{'\selector(:focus-visible)'} {
+      &[data-focus-visible-added] {
+        @content;
+
+        &:not(input):not(textarea),
+        &[type='checkbox'] + label,
+        &[type='radio'] + label {
+          outline-offset: 0.2rem;
+          outline: black auto;
+        }
+      }
+    }
+  }
+}
+
+// Clearfix
+// http://www.cssmojo.com/latest_new_clearfix_so_far/
+// Other clearfix options: https://github.com/stubbornella/oocss/blob/master/oocss/src/components/utils/_clearfix-me.scss
+@mixin clearfix {
+  &::after {
+    clear: both;
+    content: '';
+    display: table;
+  }
+}
+
+// Text selection
+@mixin text-selection($color-selection, $color-selection-bg) {
+  ::-moz-selection {
+    // sass-lint:disable-line no-vendor-prefixes
+    background: $color-selection-bg;
+    color: $color-selection;
+    text-shadow: none;
+  }
+
+  ::selection {
+    background: $color-selection-bg;
+    color: $color-selection;
+    text-shadow: none;
+  }
+}
+
+//Placeholders
+//Usage:
+//@include placeholder;
+@mixin placeholder {
+  $selector: #{if(&, '&', '')};
+
+  // sass-lint:disable no-vendor-prefixes
+  #{$selector}::-webkit-input-placeholder {
+    @content;
+  }
+
+  #{$selector}:-moz-placeholder {
+    @content;
+  }
+
+  #{$selector}::-moz-placeholder {
+    @content;
+  }
+
+  #{$selector}:-ms-input-placeholder {
+    @content;
+  }
+}
+
+@mixin hover-mouse-only() {
+  @media (hover: hover) and (pointer: fine) {
+    @content;
+  }
+}
+
+@mixin webkit-scrollbar($color: #eaedf4, $colorActive: #cfd5dd, $width: 0.6rem) {
+  scrollbar-color: $color transparent;
+  scrollbar-width: thin;
+
+  &::-webkit-scrollbar {
+    width: $width;
+    height: $width;
+    background: transparent;
+  }
+
+  &::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  &::-webkit-scrollbar-thumb {
+    background-color: $color;
+    border-radius: 1rem;
+  }
+
+  &::-webkit-scrollbar-thumb:hover {
+    background-color: $colorActive;
+  }
+}
+
+@mixin aspect($width: 16, $height: 9) {
+  aspect-ratio: math.div($width, $height);
+
+  @supports not (aspect-ratio: math.div($width, $height)) {
+    &::before {
+      content: '';
+      float: left;
+      padding-top: calc((#{$height} / #{$width}) * 100%);
+    }
+
+    &::after {
+      content: '';
+      display: block;
+      clear: both;
+    }
+  }
+}
+
+@mixin aspect-clear() {
+  aspect-ratio: unset;
+
+  @supports not (aspect-ratio: unset) {
+    &::before,
+    &::after {
+      display: none;
+    }
+  }
+}
+
+@mixin hideScrollbar() {
+  @include hover-mouse-only {
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+
+    &::-webkit-scrollbar {
+      width: 0 !important;
+      height: 0 !important;
+    }
+  }
+}
+
+@mixin screenReaderOnly {
+  position: fixed !important;
+  top: auto;
+  left: -9999px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  user-select: none;
+  pointer-events: none;
+}
+
+@mixin link-hover {
+  text-decoration: none;
+  @include transition(color);
+
+  // todo: добавить актуальные цвета
+  @include hover() {
+  }
+
+  &:active {
+  }
+
+  &:disabled,
+  &._disabled {
+    opacity: 0.4;
+  }
+}
+
+@mixin line-clamp($num: 2) {
+  display: -webkit-box;
+  -webkit-line-clamp: $num;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+// Fix safari blur perfomance
+// https://graffino.com/til/how-to-fix-filter-blur-performance-issue-in-safari
+// https://stackoverflow.com/questions/70138527/css-filter-blur-not-working-properly-on-safari
+@mixin blur($px: 0, $filter...) {
+  filter: blur($px) $filter;
+  // this rule force the browser use GPU acceleration for that particular element instead of the CPU
+  transform: translate3d(0, 0, 0);
+  @content;
+}
+
+@mixin text-colors() {
+  &._inherit,
+  & ._inherit {
+    color: inherit;
+  }
+  &._primary,
+  & ._primary {
+    color: var(--on-surface-on-surface-main, #293484);
+  }
+  &._secondary,
+  & ._secondary {
+    color: var(--fix-fix-on-surface-main, #f2f3f5);
+  }
+  &._accent,
+  & ._accent {
+    color: var(--on-surface-on-surface-accent, #ea1f29);
+  }
+  &._lowest,
+  & ._lowest {
+    color: var(--on-surface-on-surface-main-lowest, #9da0b2);
+  }
+  &._low,
+  & ._low {
+    color: var(--on-surface-on-surface-low, #757583);
+  }
+}
+
+@mixin common-link($inverse: false) {
+  text-decoration: underline;
+  text-underline-position: from-font;
+  text-decoration-style: solid;
+  text-decoration-skip-ink: none;
+  text-underline-offset: 3px;
+  text-decoration-thickness: 10%;
+
+  @if $inverse {
+    color: inherit;
+  } @else {
+    color: var(--on-surface-on-surface-main, #293484);
+  }
+
+  @include transition(color);
+
+  @include hover {
+    @if $inverse {
+      color: var(--state-hover-inverse-hover-inv-brand-1, #f55);
+    } @else {
+      color: var(--state-hover-hover-brand-1, #f94141);
+    }
+  }
+}

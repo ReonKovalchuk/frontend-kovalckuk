@@ -1,0 +1,290 @@
+@use '../grid' as *;
+
+@mixin spacing-vertical-xl($properties) {
+  @each $property in $properties {
+    & {
+      #{$property}: 100px;
+    }
+    @include up(lg) {
+      #{$property}: 140px;
+    }
+  }
+}
+
+@mixin spacing-vertical-lg($properties) {
+  @each $property in $properties {
+    & {
+      #{$property}: 48px;
+    }
+    @include up(lg) {
+      #{$property}: 100px;
+    }
+  }
+}
+
+@mixin spacing-vertical-md($properties) {
+  @each $property in $properties {
+    & {
+      #{$property}: 40px;
+    }
+    @include up(lg) {
+      #{$property}: 80px;
+    }
+  }
+}
+
+@mixin spacing-vertical-sm($properties) {
+  @each $property in $properties {
+    & {
+      #{$property}: 36px;
+    }
+    @include up(lg) {
+      #{$property}: 60px;
+    }
+  }
+}
+
+@mixin spacing-vertical-xs($properties) {
+  @each $property in $properties {
+    & {
+      #{$property}: 26px;
+    }
+    @include up(lg) {
+      #{$property}: 50px;
+    }
+  }
+}
+
+@mixin spacing-vertical-2xs($properties) {
+  @each $property in $properties {
+    & {
+      #{$property}: 24px;
+    }
+    @include up(lg) {
+      #{$property}: 40px;
+    }
+  }
+}
+
+@mixin spacing-vertical-3xs($properties) {
+  @each $property in $properties {
+    & {
+      #{$property}: 22px;
+    }
+    @include up(lg) {
+      #{$property}: 32px;
+    }
+  }
+}
+
+@mixin spacing-vertical-4xs($properties) {
+  @each $property in $properties {
+    & {
+      #{$property}: 20px;
+    }
+    @include up(lg) {
+      #{$property}: 24px;
+    }
+  }
+}
+
+@mixin spacing-vertical-5xs($properties) {
+  @each $property in $properties {
+    & {
+      #{$property}: 12px;
+    }
+    @include up(lg) {
+      #{$property}: 16px;
+    }
+  }
+}
+
+@mixin spacing-vertical-6xs($properties) {
+  @each $property in $properties {
+    & {
+      #{$property}: 4px;
+    }
+    @include up(lg) {
+      #{$property}: 8px;
+    }
+  }
+}
+
+@mixin spacing-horizontal-right($properties) {
+  @each $property in $properties {
+    & {
+      #{$property}: 0;
+    }
+    @include up(lg) {
+      #{$property}: 300px;
+    }
+    @include up(xl) {
+      #{$property}: 600px;
+    }
+  }
+}
+
+@mixin spacing-horizontal-md($properties) {
+  @each $property in $properties {
+    & {
+      #{$property}: 16px;
+    }
+    @include up(md) {
+      #{$property}: 32px;
+    }
+    @include up(xl) {
+      #{$property}: 56px;
+    }
+  }
+}
+
+@mixin spacing-horizontal-sm($properties) {
+  @each $property in $properties {
+    & {
+      #{$property}: 12px;
+    }
+    @include up(md) {
+      #{$property}: 20px;
+    }
+    @include up(xl) {
+      #{$property}: 36px;
+    }
+  }
+}
+
+@mixin spacing-horizontal-xs($properties) {
+  @each $property in $properties {
+    & {
+      #{$property}: 10px;
+    }
+    @include up(md) {
+      #{$property}: 16px;
+    }
+    @include up(lg) {
+      #{$property}: 20px;
+    }
+    @include up(xl) {
+      #{$property}: 24px;
+    }
+  }
+}
+
+@mixin spacing-horizontal-2xs($properties) {
+  @each $property in $properties {
+    & {
+      #{$property}: 8px;
+    }
+    @include up(md) {
+      #{$property}: 12px;
+    }
+    @include up(xl) {
+      #{$property}: 16px;
+    }
+  }
+}
+
+@mixin spacing-horizontal-3xs($properties) {
+  @each $property in $properties {
+    & {
+      #{$property}: 8px;
+    }
+    @include up(md) {
+      #{$property}: 10px;
+    }
+    @include up(xl) {
+      #{$property}: 12px;
+    }
+  }
+}
+
+@mixin spacing-horizontal-4xs($properties) {
+  @each $property in $properties {
+    & {
+      #{$property}: 6px;
+    }
+    @include up(lg) {
+      #{$property}: 8px;
+    }
+  }
+}
+
+@mixin gap-md($properties) {
+  @each $property in $properties {
+    & {
+      #{$property}: 24px;
+    }
+  }
+}
+
+@mixin gap-sm($properties) {
+  @each $property in $properties {
+    & {
+      #{$property}: 16px;
+    }
+  }
+}
+
+@mixin gap-xs($properties) {
+  @each $property in $properties {
+    & {
+      #{$property}: 2px;
+    }
+  }
+}
+
+@mixin card-lg-padding() {
+  & {
+    padding: 16px;
+    @include up(md) {
+      padding: 20px;
+    }
+    @include up(lg) {
+      padding: 24px;
+    }
+  }
+}
+
+@mixin card-xl-padding() {
+  & {
+    padding: 16px 20px 24px;
+    @include up(md) {
+      padding: 20px 24px 32px;
+    }
+    @include up(xl) {
+      padding: 26px 30px 40px;
+    }
+  }
+}
+
+@mixin card-lg($properties) {
+  @each $property in $properties {
+    & {
+      #{$property}: 16px;
+
+      @include up(md) {
+        #{$property}: 20px;
+      }
+      @include up(lg) {
+        #{$property}: 24px;
+      }
+    }
+  }
+}
+
+@mixin margin-page($properties) {
+  @each $property in $properties {
+    & {
+      #{$property}: 16px;
+
+      @include up(md) {
+        #{$property}: 30px;
+      }
+      @include up(lg) {
+        #{$property}: 40px;
+      }
+      @include up(xl) {
+        #{$property}: 50px;
+      }
+    }
+  }
+}
